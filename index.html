@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JAR File Index</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; background: #f5f5f5; font-size: 1.2em; }
+    /* Layout */
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 280px; flex-shrink: 0; background: #add8e6; color: #1a1a1a; }
+    .sidebar-title { padding: 24px 20px; font-size: 1.1em; font-weight: bold; letter-spacing: 0.05em; border-bottom: 1px solid #8bbfd4; }
+    .nav-item { padding: 12px 20px; cursor: pointer; font-size: 0.95em; border-bottom: 1px solid #8bbfd4; transition: background 0.15s; overflow-wrap: anywhere; }
+    .nav-group { padding: 10px 20px 4px 20px; font-size: 0.8em; font-weight: bold; text-transform: uppercase; letter-spacing: 0.04em; color: #2c5265; overflow-wrap: anywhere; }
+    .depth-1 { padding-left: 34px; }
+    .depth-2 { padding-left: 48px; }
+    .depth-3 { padding-left: 62px; }
+    .nav-item:hover { background: #85c1d4; }
+    .nav-item.active { background: #4a8fa8; color: #fff; font-weight: bold; }
+    .content { flex: 1; padding: 40px; min-width: 0; }
+    /* Tables */
+    .folder-panel { display: none; }
+    .folder-panel h2 { color: #4a6fa5; font-size: 1em; margin: 0 0 12px 0; padding: 6px 12px; background: #e4ecf7; border-left: 4px solid #4a6fa5; border-radius: 2px; }
+    table { border-collapse: collapse; width: 100%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+    th { background: #4a6fa5; color: #fff; padding: 10px 14px; text-align: left; }
+    td { padding: 8px 14px; border-bottom: 1px solid #ddd; }
+    tr:hover td { background: #f0f4ff; }
+    a { color: #2a5db0; text-decoration: none; }
+    .file-path { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; word-break: break-all; }
+    a:hover { text-decoration: underline; }
+    /* Mobile */
+    @media (max-width: 600px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; }
+      .content { padding: 20px; }
+    }
+  </style>
+  <script>
+    function showFolder(name) {
+      document.querySelectorAll('.folder-panel').forEach(function(p) { p.style.display = 'none'; });
+      document.querySelectorAll('.nav-item').forEach(function(i) { i.classList.remove('active'); });
+      document.getElementById('folder-' + name).style.display = 'block';
+      document.querySelector('.nav-item[data-folder="' + name + '"]').classList.add('active');
+    }
+  </script>
+</head>
+<body>
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-title">Home</div>
+    <div class="nav-item active depth-0" data-folder="md_storage_html" title="md_storage_html" onclick="showFolder('md_storage_html')">md_storage_html</div>
+    <div class="nav-item depth-0" data-folder="security" title="security" onclick="showFolder('security')">security</div>
+    <div class="nav-item depth-0" data-folder="study_tools" title="study_tools" onclick="showFolder('study_tools')">study_tools</div>
+  </div>
+  <div class="content">
+  <div class="folder-panel" id="folder-md_storage_html">
+    <h2>md_storage_html</h2>
+    <table>
+      <thead><tr><th>#</th><th>File Path</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><a class="file-path" href="md_storage_html/md_storage_html.jar" target="_blank" rel="noopener">md_storage_html/md_storage_html.jar</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="folder-panel" id="folder-security">
+    <h2>security</h2>
+    <table>
+      <thead><tr><th>#</th><th>File Path</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><a class="file-path" href="security/HashGeneratorGUIv1.2.jar" target="_blank" rel="noopener">security/HashGeneratorGUIv1.2.jar</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><a class="file-path" href="security/SecureFileEncryptor_v1.2.jar" target="_blank" rel="noopener">security/SecureFileEncryptor_v1.2.jar</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="folder-panel" id="folder-study_tools">
+    <h2>study_tools</h2>
+    <table>
+      <thead><tr><th>#</th><th>File Path</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><a class="file-path" href="study_tools/FlashCardOneLiner.jar" target="_blank" rel="noopener">study_tools/FlashCardOneLiner.jar</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><a class="file-path" href="study_tools/FlashCardOneLinerQ_v1.4.jar" target="_blank" rel="noopener">study_tools/FlashCardOneLinerQ_v1.4.jar</a></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><a class="file-path" href="study_tools/FlashCardVocab.jar" target="_blank" rel="noopener">study_tools/FlashCardVocab.jar</a></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><a class="file-path" href="study_tools/FlashCardVocab_v1.6.jar" target="_blank" rel="noopener">study_tools/FlashCardVocab_v1.6.jar</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  </div>
+</div>
+<script>
+  var first = document.querySelector('.nav-item');
+  if (first) showFolder(first.getAttribute('data-folder'));
+</script>
+</body>
+</html>
